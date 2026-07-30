@@ -245,11 +245,11 @@ async fn main() {
                     }
                 }
 
-                for chunk in final_text.as_bytes().chunks(1000) {
-                    if let Ok(sub) = std::str::from_utf8(chunk) {
-                        if !sub.trim().is_empty() {
-                            let _ = bot.send_message(msg.chat.id, sub).await;
-                        }
+                let chars: Vec<char> = final_text.chars().collect();
+                for chunk in chars.chunks(1000) {
+                    let sub: String = chunk.iter().collect();
+                    if !sub.trim().is_empty() {
+                        let _ = bot.send_message(msg.chat.id, sub).await;
                     }
                 }
             }
