@@ -148,6 +148,13 @@ async fn main() {
     println!("  Модель: {}", model);
     println!("  Системный промпт: {}", system_prompt);
 
+    println!("Проверка и скачивание модели {} перед запуском...", model);
+    if let Err(e) = pull_ollama_model(&client, &ollama_host, &model).await {
+        println!("Внимание: не удалось предзагрузить модель: {}", e);
+    } else {
+        println!("Модель {} успешно проверена/загружена!", model);
+    }
+
     teloxide::repl(bot, move |bot: Bot, msg: Message| {
         let client = client.clone();
         let ollama_host = ollama_host.clone();
